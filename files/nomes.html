@@ -1,119 +1,270 @@
-<!doctype html><html lang="pt-PT"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>O teste dos nomes · Nevogilde</title>
+<!doctype html>
+<html lang="pt-PT">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O teste dos nomes · Nevogilde</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:820px;padding:24px clamp(16px,5vw,48px) 72px;background:#f8f5ec;color:#202e29;font:17px/1.55 Georgia,serif}nav,.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}nav{justify-content:space-between;border-bottom:3px double;padding-bottom:12px;font:600 12px system-ui;letter-spacing:.14em}a{color:inherit;text-underline-offset:3px}h1{font:normal clamp(42px,8vw,70px)/1.04 Georgia;letter-spacing:-.045em;margin:46px 0 12px}h2,summary{font:normal 27px Georgia}h3{margin-bottom:4px}p{margin:10px 0 20px}small,label,button,input,select,table,#range,#notice{font:14px system-ui}label{display:block;margin-bottom:8px}section{background:#fffefa;border:1px solid #ccc8b8;padding:clamp(16px,4vw,32px);margin:28px 0}input,select,button{border:1px solid #aaa99d;padding:10px;background:white;color:inherit;border-radius:5px;font-size:16px;min-width:0}button,summary,select{cursor:pointer}button{background:#224c40;color:white;border-color:#224c40}button:disabled{opacity:.5}#full{width:100%;font:21px Georgia;padding:14px}#score{font-size:36px;color:#882f38;line-height:1.2;margin:20px 0 6px}details{border-top:1px solid #aaa99d;padding:20px 0}blockquote{margin:12px 0;padding-left:18px;border-left:2px solid #882f38}small{color:#53645c}.bar{margin:12px 0}#query{flex:1 1 180px}.scroll{overflow:auto;max-height:440px}table{border-collapse:separate;border-spacing:0;text-align:left;width:100%}th,td{padding:8px;border-bottom:1px solid #dddace}th{position:sticky;top:0;background:#e6e8de}td select{padding:5px}#result{overflow-wrap:anywhere}#steps{font:15px/1.75 system-ui;white-space:pre-line}
-</style><nav><a href="https://nevogilde.com">NEVOGILDE</a><a href="https://nevogilde.com/files/betometro.html">BETÓMETRO ↗</a></nav>
-<h1>O teu nome é chique?</h1><p>O teste dos apelidos de Miguel Esteves Cardoso. Quanto menos pontos, melhor.</p>
-<section><label for="full">Nome completo</label><input id="full" maxlength="400" autocomplete="off" placeholder="Miguel Vicente Esteves Cardoso">
-<div id="result" aria-live="polite"><div id="score"></div><div id="average"></div></div>
-<div id="steps"></div><small>O nome fica no teu navegador. Clica numa palavra do resultado para rever a classe no dicionário.</small></section>
-<details open><summary>As regras do jogo</summary>
-<p>Miguel Esteves Cardoso, «A questão dos apelidos», em <a href="https://www.bertrandeditora.pt/produtos/ficha/as-100-melhores-cronicas/24128687"><i>As 100 Melhores Crónicas</i> · Bertrand Editora</a>, pp. 182–190. As três definições são do autor.</p>
+*{box-sizing:border-box}
+body{margin:auto;max-width:820px;padding:24px clamp(16px,5vw,48px) 72px;background:#f8f5ec;color:#202e29;font:17px/1.55 Georgia,serif}
+nav,.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+nav{justify-content:space-between;border-bottom:3px double;padding-bottom:12px;font:600 12px system-ui;letter-spacing:.14em}
+a{color:inherit;text-underline-offset:3px}
+h1{font:normal clamp(42px,8vw,70px)/1.04 Georgia;letter-spacing:-.045em;margin:46px 0 12px}
+h2,summary{font:normal 27px Georgia}
+h3{margin-bottom:4px}
+p{margin:10px 0 20px}
+small,label,button,input,textarea,select,table{font:14px system-ui}
+label{display:block;margin-bottom:8px}
+section{background:#fffefa;border:1px solid #ccc8b8;padding:clamp(16px,4vw,32px);margin:28px 0}
+input,textarea,select,button,.download{border:1px solid #aaa99d;padding:10px;background:white;color:inherit;border-radius:5px;font:16px system-ui;min-width:0}
+button,summary,select{cursor:pointer}
+button,.download{background:#224c40;color:white;border-color:#224c40}
+.download{text-decoration:none;display:inline-block}
+button:disabled{opacity:.5;cursor:default}
+#full{display:block;width:100%;font:21px/1.35 Georgia;padding:12px 14px;resize:vertical;overflow-wrap:anywhere;field-sizing:content;min-height:calc(2lh + 26px)}
+#result{container-type:inline-size}
+#score{font-size:clamp(14px,4.8cqi,36px);color:#882f38;line-height:1.2;white-space:nowrap;margin:20px 0 8px}
+#result[hidden],#unknown[hidden]{display:none}
+.formula{font:600 14px/1.7 system-ui;white-space:nowrap;overflow-x:auto;padding-block:4px;font-variant-numeric:tabular-nums}
+.formula .muted,#unknown{color:#696e6a;font-weight:400}
+#shareMsg{margin-left:8px}
+.rules,details{border-top:1px solid #aaa99d;padding:20px 0}
+.rules h2{margin-top:0}
+blockquote{margin:12px 0;padding-left:18px;border-left:2px solid #882f38}
+small{color:#53645c}.bar{margin:12px 0}
+#query{flex:1 1 180px}
+.scroll{overflow:auto;max-height:440px}
+table{border-collapse:separate;border-spacing:0;text-align:left;width:100%}
+th,td{padding:8px;border-bottom:1px solid #dddace}
+th{position:sticky;top:0;background:#e6e8de}
+@media(max-width:520px){.formula{font-size:12px}th,td{padding:6px}}
+</style>
+<nav><a href="/">NEVOGILDE</a><a href="betometro.html">BETÓMETRO ↗</a></nav>
+<main>
+<h1>O teu nome é chique?</h1>
+<p>O teste dos apelidos de Miguel Esteves Cardoso. Quanto menos pontos, melhor.</p>
+<small>Estas regras satíricas destinam-se a portugueses.</small>
+<section aria-label="Calculadora">
+<label for="full">Nome completo</label>
+<textarea id="full" rows="2" maxlength="400" autocomplete="off" placeholder="Miguel Vicente Esteves Cardoso" disabled></textarea>
+<small id="loadStatus" role="status">A carregar os nomes…</small>
+<div id="result" hidden>
+<div aria-live="polite">
+<div id="score"></div>
+<div class="formula" id="calculation" tabindex="0" aria-label="Cálculo da pontuação"></div>
+<small id="unknown" hidden></small>
+</div>
+<div class="bar"><button id="shareBtn" type="button">Partilhar</button><small id="shareMsg" role="status"></small></div>
+</div>
+</section>
+<div class="rules">
+<h2>Regras dos nomes</h2>
+<p>Miguel Esteves Cardoso, «A questão dos apelidos», em <a href="https://www.bertrandeditora.pt/produtos/ficha/as-100-melhores-cronicas/24128687"><i>As 100 Melhores Crónicas</i></a>, pp. 182–190.</p>
 <h3>1.ª classe · 1 ponto</h3><blockquote>«Os apelidos de 1.ª classe são os que não têm significados concretos.»</blockquote>
 <h3>2.ª classe · 2 pontos</h3><blockquote>«Os apelidos de 2.ª classe são aqueles que se referem a qualquer coisa, mesmo que não ocorra imediatamente a coisa a que se referem.»</blockquote>
 <h3>3.ª classe · 3 pontos</h3><blockquote>«São aqueles demasiado originais (Zorrinho) ou demasiado frequentes (Santos).»</blockquote>
 <h3>Como se faz a conta</h3>
-<ol><li>Ignora de, da, do, das, dos, d’ e e. Nesta versão, cada parte de um nome com hífen conta separadamente.</li>
-<li>Triplica os pontos dos dois últimos apelidos. Assume-se que a primeira palavra é nome próprio, mesmo em nomes curtos.</li>
-<li>Soma 10 por nome considerado muito foleiro ou esquisito, salvo se for estrangeiro. No dicionário, escolhe uma classe com «+10» para aplicar a multa ou sem «+10» para a dispensar.</li>
-<li>Desconta 1 por palavra além da quinta. Se faltarem palavras, as multas acumulam-se. Faltar a quarta custa 10, a terceira 100 e a segunda 1 000.</li>
-<li>Divide o total pelo número de palavras contadas. Até 2, <b>chique</b>. Acima de 2 e abaixo de 5, <b>escapatório</b>. A partir de 5, <b>inadmissível</b>. A classe usa a média sem arredondar.</li></ol><p>Em «Amílcar das Sacas», a crónica dá 122 pontos. Aplicando todas as multas que enuncia, a soma é 3 + 9 + 10 + 100 + 10 = 132. Aqui prevalece a regra.</p>
-<p>A crónica é uma sátira e não traz um dicionário completo. «MEC» assinala exemplos do autor. As entradas do dicionário sem classe atribuída ficam provisoriamente na 2.ª classe. Qualquer nome que falte no dicionário aparece como «Desconhecido» e vale 3 pontos de base, sem multa. Podes corrigir qualquer palavra, incluindo exceções por título nobiliárquico.</p></details>
-<details id="catalog"><summary>Dicionário de nomes <small id="total"></small></summary>
-<p>As edições afetam o cálculo neste navegador. Exporta o CSV para guardar uma cópia. Importar acrescenta ou atualiza entradas pela grafia exata.</p>
-<div class="bar"><input id="query" placeholder="Pesquisar nome…" aria-label="Pesquisar nome"><select id="filter" aria-label="Filtrar por uso"><option value="">Todos</option><option>Próprio</option><option>Apelido</option><option>Ambos</option></select><button id="add">Adicionar</button></div>
-<div class="bar"><button id="exportBtn">Exportar tudo (.csv)</button><button id="importBtn">Importar CSV</button><input hidden id="file" type="file" accept=".csv"></div><p id="notice" role="status"></p>
-<div class="scroll"><table><thead><tr><th>Nome</th><th>Uso</th><th>Classe</th><th>Origem da classe</th></tr></thead><tbody id="rows"></tbody></table></div>
-<div class="bar"><button id="prev">Anterior</button><span id="range"></span><button id="next">Seguinte</button></div>
-<p>Seleção de nomes próprios usados em Portugal. Apelidos de <a href="https://github.com/joke2k/faker/tree/master/faker/providers/person/pt_PT">Faker</a>, <a href="https://github.com/faker-js/faker/tree/next/src/locales/pt_PT/person">Faker.js</a> e seleção editorial. O uso é indicativo.</p></details>
-<script>const data=
-[["Aarão","Abel","Abelardo","Abraão","Acácio","Acúrsio","Adalberto","Adamastor","Adelaide","Adélia","Adelina","Adelino","Ademar","Adília","Adolfo","Adriana","Adriano","Afonso","Ágata","Agostinho","Águeda","Aires","Alberto","Albina","Albino","Alcina","Alcino","Alda","Aldina","Alex","Alexandra","Alexandre","Alfredo","Alice","Alícia","Alípio","Álvaro","Alzira","Amadeu","Amália","Amândio","Amaro","Amélia","Américo","Amílcar","Ana","Anastácia","Anastácio","André","Andreia","Ângela","Angélica","Ângelo","Aníbal","Anselmo","Antónia","António","Apolónia","Arlindo","Armando","Arménio","Arnaldo","Artur","Ascensão","Assunção","Augusta","Augusto","Aurora","Baltasar","Bárbara","Bartolomeu","Basílio","Beatriz","Bela","Belarmino","Belchior","Benedita","Benjamim","Bento","Bernarda","Bernardo","Berta","Branca","Brás","Bruno","Caetana","Caetano","Camila","Cândida","Cândido","Carlos","Carlota","Carmo","Casimiro","Catarina","Cátia","Cecília","Celeste","Celestino","Célia","Célio","César","Cíntia","Cipriano","Clara","Clarisse","Cláudia","Cláudio","Clemente","Conceição","Constança","Cora","Cristiana","Cristiano","Cristina","Cristóvão","Custódia","Custódio","Daniel","Daniela","David","Débora","Delfim","Delfina","Diana","Dinis","Diogo","Dionísio","Dolores","Domingas","Domingos","Duarte","Dulce","Edgar","Edite","Edmundo","Eduarda","Eduardo","Eleonora","Elias","Elisa","Elisabete","Elísio","Elvira","Ema","Emília","Emílio","Ercília","Ernestina","Ernesto","Ester","Estêvão","Eugénia","Eugénio","Eulália","Eurico","Eva","Evandro","Evaristo","Fabiana","Fábio","Fátima","Fausto","Felícia","Felicidade","Felício","Felisberto","Félix","Fernanda","Fernando","Fernão","Filipa","Filipe","Flávia","Flávio","Flora","Florbela","Florinda","Francisca","Francisco","Frederica","Frederico","Gabriel","Gabriela","Gaspar","Gastão","Genoveva","Geraldo","Germana","Germano","Gil","Gilberto","Gina","Glória","Gonçalo","Graça","Graciete","Gracinda","Guilherme","Guiomar","Gustavo","Heitor","Helder","Hélder","Helena","Hélio","Henrique","Hermenegildo","Hermínia","Hermínio","Hilário","Honório","Hugo","Humberto","Ilda","Ildefonso","Inácio","Inês","Inocência","Irene","Iria","Isabel","Isabela","Isaura","Isidro","Ivo","Jacinta","Jacinto","Jácome","Jaime","Joana","João","Joaquim","Joaquina","Joel","Jonas","Jorge","José","Josefina","Josué","Júlia","Juliana","Juliano","Julieta","Júlio","Laura","Laurinda","Lázaro","Lea","Leandro","Leonel","Leonor","Leontina","Leopoldo","Letícia","Lídia","Ligia","Lígia","Lina","Lino","Lisete","Lúcia","Luciano","Lucília","Lucinda","Lucrécia","Luíno","Luís","Luísa","Lurdes","Luzia","Madalena","Mafalda","Manuel","Manuela","Mara","Marcelo","Márcia","Márcio","Margarida","Maria","Mariana","Marília","Marina","Mário","Marisa","Marta","Martim","Martinho","Mateus","Matilde","Maurício","Mauro","Maximiano","Melchior","Micaela","Miguel","Milene","Moisés","Mónica","Nádia","Narciso","Natália","Natividade","Nelson","Nélson","Nicolau","Nídia","Noémia","Norberto","Nuno","Octávio","Odete","Olívia","Óscar","Otávio","Palmira","Patrícia","Patrício","Paula","Paulo","Pedro","Penélope","Plácido","Policarpo","Rafael","Rafaela","Raimundo","Raquel","Raul","Reinaldo","Remédios","Renato","Ricardo","Rita","Rosa","Rosália","Rosário","Rúben","Rui","Sabina","Salvador","Samuel","Sandra","Santiago","Sara","Sebastião","Sérgio","Severino","Silvana","Silvério","Sílvia","Sílvio","Simão","Sofia","Solange","Sónia","Susana","Susete","Tadeu","Telma","Teodoro","Teresa","Tiago","Tomás","Tomé","Urbano","Valdemar","Valentim","Valentina","Valéria","Vasco","Vera","Vicente","Virgílio","Virgínia","Vítor","Vitória","Vitorino","Xavier","Zacarias","Zélia","Zulmira"],["Abreu","Albuquerque","Almeida","Alves","Amado","Amaral","Amorim","Andrade","Anjos","Antunes","Araújo","Assunção","Azevedo","Baptista","Barbosa","Barros","Batista","Borges","Braga","Branco","Brito","Camacho","Campos","Cardoso","Carneiro","Carvalho","Castro","Coelho","Correia","Costa","Cruz","Cunha","Domingues","Esteves","Falcão","Faria","Fernandes","Ferreira","Fidélis","Figueiredo","Fonseca","Fraga","Freitas","Furtado","Garcia","Gaspar","Gomes","Gonçalves","Guerreiro","Henriques","Jesus","Lacerda","Leal","Leite","Lima","Lopes","Loureiro","Lourenço","Lourinho","Macedo","Machado","Magalhães","Maia","Mariz","Marques","Martins","Matias","Matos","Medeiros","Meireles","Melo","Mendes","Mesquita","Miranda","Monteiro","Moraes","Morais","Moreira","Mota","Moura","Nascimento","Neto","Neves","Nobre","Nogueira","Nunes","Oliva","Oliveira","Pacheco","Paiva","Peixoto","Pereira","Pimentel","Pinheiro","Pinho","Pinto","Pires","Queiroz","Ramos","Raposo","Reis","Ribeiro","Rocha","Rodrigues","Santos","Saraiva","Serra","Silva","Simões","Soares","Sousa","Sá","Tavares","Teixeira","Torres","Valente","Vaz","Veiga","Vicente","Vieira","Xavier","Aboim","Abrantes","Acciaioli","Agrela","Abranches","Albergaria","Alcântara","Alcoforado","Almada","Alpoim","Alvelos","Anchieta","Arantes","Arêde","Arrais","Assis","Ataíde","Athayde","Ávila","Azambuja","Bacelar","Baião","Baldaque","Balsemão","Bandeira","Barahona","Barata","Barbedo","Barbot","Barcelos","Barreiros","Barreto","Bastos","Belchior","Belém","Bem","Bessa","Bettencourt","Bispo","Boaventura","Bobone","Botelho","Bragança","Brandão","Brum","Bugalho","Bulhão","Cabedo","Cadaval","Caetano","Caldas","Câmara","Camões","Campelo","Candeias","Canêdo","Capelo","Cardim","Carmo","Carreira","Carvalhal","Casais","Casimiro","Castanheira","Castelo","Cavaco","Cerveira","Chagas","Champalimaud","Chaves","Cirne","Coentrão","Colaço","Coito","Conde","Cordeiro","Corrêa","Corte","Cortês","Coutinho","Couceiro","Craveiro","Curado","Delgado","Deus","Dias","Dinis","Diniz","Dornelas","Duarte","Eça","Encarnação","Espada","Espírito","Estrela","Farto","Feijó","Félix","Ferrão","Ferraz","Figueira","Fiuza","Fojo","Fragoso","Freire","Froes","Galvão","Gama","Garrido","Geraldes","Gil","Godinho","Gouveia","Grilo","Guerra","Gusmão","Holanda","Horta","Infante","Jardim","Jordão","Lage","Lamas","Lapa","Lara","Leitão","Lemos","Lencastre","Lobato","Lobo","Lousada","Lucena","Luz","Madureira","Malta","Manso","Marinho","Mascarenhas","Mateus","Matoso","Mattos","Mello","Meneses","Menezes","Mexia","Moniz","Morgado","Mourão","Moutinho","Murta","Nóbrega","Noronha","Novais","Ochoa","Ornelas","Paes","Pais","Palma","Paredes","Passos","Patrício","Paço","Pedro","Pedrosa","Pena","Penha","Perdigão","Pestana","Pitta","Poças","Ponte","Portela","Póvoas","Prata","Proença","Queirós","Quintela","Ramalho","Rangel","Rego","Resende","Rios","Roque","Rosário","Ruas","Salazar","Saldanha","Sales","Salgado","Sampaio","Santana","Santo","Sarmento","Seabra","Seixas","Sena","Serpa","Serrão","Silveira","Sottomayor","Souza","Távora","Telles","Teles","Teves","Trindade","Valadares","Vale","Varela","Velho","Veloso","Viana","Vilas","Vilhena","Villar","Zagalo","Ayres","Aires"]]
-const $=id=>document.getElementById(id),key=n=>n.normalize().toLowerCase(),fold=n=>key(n).normalize('NFD').replace(/\p{M}/gu,''),types=['Próprio','Apelido','Ambos'],db=new Map(),edits=new Map(),storage='nevogilde.nomes.1';
-const valid=n=>/^\p{L}[\p{L}\p{M}’']{0,79}$/u.test(n);
-let page=0,sorted;
-function save(list){
- for(const [n,t,c] of list){const k=key(n),old=db.get(k);if(old&&old[0]===n&&old[1]===t&&old[2]===c)continue;
- const row=[n,t,c,'Local'];db.set(k,row);edits.set(k,row)}
- try{localStorage.setItem(storage,JSON.stringify([...edits.values()]));$('notice').textContent='Guardado neste navegador.'}
- catch{$('notice').textContent='Sem armazenamento. Exporta o CSV antes de sair.'}
- refresh()
+<ol>
+<li>Ignora de, da, do, das, dos, d’ e e. Cada parte de um nome com hífen conta separadamente.</li>
+<li>Triplica os pontos dos dois últimos apelidos.</li>
+<li>Soma 10 por nome considerado muito foleiro ou esquisito, salvo se for estrangeiro.</li>
+<li>Desconta 1 por palavra além da quinta. Só tem 3 nomes +10, só tem 2 +100 e se só tem 1 nome +1000.</li>
+<li>Divide o total pelo número de nomes. Até 2, <b>chique</b>. Acima de 2 e abaixo de 5, <b>escapatório</b>. A partir de 5, <b>inadmissível</b>.</li>
+<li>«Um nome estrangeiro fica sempre bem.» Apelidos estrangeiros valem 1 ponto e nomes próprios estrangeiros valem 3. Nomes com Y ou tt valem 1 ponto de base. Apelidos portugueses muito comuns, como Silva e Pereira, valem 3.</li>
+</ol>
+<p>Em «Amílcar das Sacas», a crónica dá 122 pontos. Aplica-se apenas a multa de 100 por ter dois nomes.</p>
+<div id="amilcar" class="formula" tabindex="0" aria-label="Cálculo de Amílcar das Sacas"></div>
+</div>
+<details id="catalog">
+<summary>Dicionário de nomes <small id="total"></small></summary>
+<div class="bar">
+<input id="query" type="search" placeholder="Pesquisar nome…" aria-label="Pesquisar nome">
+<a class="download" href="nomes.csv" download>Descarregar lista (.csv)</a>
+</div>
+<div class="scroll" tabindex="0" aria-label="Lista de nomes">
+<table><thead><tr><th scope="col">Nome</th><th scope="col">Uso</th><th scope="col">Classe</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+<small>Fontes internacionais:
+<a href="https://www.ssa.gov/oact/babynames/">SSA</a> e <a href="https://www.census.gov/topics/population/genealogy.html">U.S. Census Bureau</a>,
+<a href="https://github.com/marcboquet/spanish-names">INE (via Spanish Names)</a>,
+<a href="https://www.insee.fr/fr/statistiques/8894961">Insee (nomes próprios)</a> e <a href="https://www.insee.fr/fr/statistiques/3536630">Insee (apelidos)</a>.
+</small>
+</details>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const titleByClass = ['', 'Nome de 1a Classe - Chique!', 'Nome de 2a - Escapatório', 'Nome de 3a Classe - Inadmissível'];
+const key = name => name.normalize('NFC').toLowerCase().replace(/’/g, "'");
+const folded = name => key(name).normalize('NFD').replace(/\p{M}/gu, '');
+const namePattern = /^\p{L}+(?:['’]\p{L}+)*$/u;
+const connectors = new Set(['de', 'da', 'do', 'dos', 'das', 'e']);
+const index = new Map();
+const aliases = new Map();
+let dictionary = [];
+let result;
+
+function basePoints(name, points) {
+  return /y|tt/i.test(name) ? 1 : Number(points[0]);
 }
-function select(options,value,label,change){
- const el=document.createElement('select');el.setAttribute('aria-label',label)
- for(const x of options)el.add(new Option(x,x))
- el.value=value;el.onchange=()=>change(el.value);return el
+
+function indexDictionary(csv) {
+  const [header, ...lines] = csv.trim().split(/\r?\n/);
+  if (header !== 'idioma;nome;uso;classe') throw Error('Cabeçalho inválido');
+  dictionary = lines.map(line => {
+    const [language, name, role, points] = line.split(';');
+    if (!['PT', 'EN', 'ES', 'FR'].includes(language) || !namePattern.test(name) ||
+        !['Próprio', 'Apelido', 'Ambos'].includes(role) || !/^[123](?: \+10)?$/.test(points)) {
+      throw Error('Entrada inválida');
+    }
+    const row = {language, name, role, points};
+    for (const [map, id] of [[index, key(name)], [aliases, folded(name)]]) {
+      if (!map.has(id)) map.set(id, []);
+      map.get(id).push(row);
+    }
+    return row;
+  });
+  const sortNames = new Intl.Collator('pt-PT');
+  dictionary.sort((a, b) => sortNames.compare(a.name, b.name));
 }
-function refresh(){
- sorted=[...db.values()].sort((a,b)=>a[0].localeCompare(b[0],'pt'));$('total').textContent=db.size.toLocaleString('pt-PT');render();calc()
+
+function matchingRows(name) {
+  return index.get(key(name)) ?? aliases.get(folded(name)) ?? [];
 }
-function render(){
- const term=fold($('query').value.trim()),t=$('filter').value;
- const hits=sorted.filter(r=>fold(r[0]).includes(term)&&(!t||r[1]===t||r[1]==='Ambos'))
- page=Math.max(0,Math.min(page,Math.ceil(hits.length/50)-1))
- const i=50*page;$('rows').replaceChildren()
- for(const [n,u,c,o] of hits.slice(i,i+50)){
- const tr=$('rows').insertRow();tr.insertCell().textContent=n
- tr.insertCell().append(select(types,u,'Uso de '+n,x=>save([[n,x,c]])))
- tr.insertCell().append(select(classes,c,'Classe de '+n,x=>save([[n,u,x]])))
- tr.insertCell().textContent=o}
- $('range').textContent=hits.length?(i+1)+'–'+Math.min(i+50,hits.length)+' de '+hits.length:'Sem resultados'
- $('prev').disabled=!page;$('next').disabled=i+50>=hits.length
+
+function hasRole(row, role) {
+  return row.role === role || row.role === 'Ambos';
 }
-$('query').oninput=$('filter').onchange=()=>{page=0;render()}
-for(const [id,d] of [['prev',-1],['next',1]])$(id).onclick=()=>{page+=d;render();$('rows').closest('.scroll').scrollTop=0}
-$('add').onclick=()=>{let n=$('query').value.trim().normalize();if(!valid(n)||db.has(key(n)))return $('notice').textContent='Escreve uma palavra nova na pesquisa.';save([[n,$('filter').value||'Ambos',unknownClass]])}
-const header='nome;uso;classe;origem'
-$('exportBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+header+'\r\n'+sorted.map(r=>r.join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='nomes.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-function parseCSV(raw){
- const lines=raw.trim().split(/\r?\n/),sep=lines[0].includes(';')?';':',',split=l=>l.split(sep).map(v=>v.trim().replace(/^"(.*)"$/,'$1').normalize())
- if(split(lines.shift()).join(';')!==header)throw Error('Usa o cabeçalho do CSV exportado.')
- const seen=new Set()
- return lines.map((l,i)=>{let r=split(l),[n,t,c]=r;if(r.length!==4||!valid(n)||!types.includes(t)||!classes.includes(c)||seen.has(key(n)))throw Error('Linha inválida ou duplicada: '+(i+2));seen.add(key(n));return r})
+
+function lookup(rows, isSurname) {
+  const role = isSurname ? 'Apelido' : 'Próprio';
+  return rows.find(row => row.language === 'PT' && hasRole(row, role)) ??
+         rows.find(row => hasRole(row, role));
 }
-$('importBtn').onclick=()=>$('file').click()
-$('file').onchange=async e=>{try{save(parseCSV(await e.target.files[0].text()))}catch(err){$('notice').textContent=err.message}e.target.value=''}
-const classes=['1','2','3','1 +10','2 +10','3 +10'],unknownClass='3',provisionalClass='2'
-function setNames(words,c,o,t='Apelido'){
- for(const n of words.split(' ')){const k=key(n),old=db.get(k);db.set(k,[n,old&&old[1]!==t?'Ambos':t,c,o])}
+
+function calculate(input) {
+  const words = (input.normalize('NFC').replace(/(^|[^\p{L}])d['’]/giu, '$1')
+    .match(/\p{L}+(?:['’]\p{L}+)*/gu) ?? []).filter(word => !connectors.has(key(word)));
+  const count = words.length;
+  if (!count) return null;
+  const delta = count < 4 ? [0, 1000, 100, 10][count] : Math.min(0, 5 - count);
+  const parts = words.map((name, position) => {
+    const rows = matchingRows(name);
+    const ptRows = rows.filter(row => row.language === 'PT');
+    const roleRows = ptRows.length ? ptRows : rows;
+    const knownGiven = roleRows.some(row => hasRole(row, 'Próprio'));
+    const knownSurname = roleRows.some(row => hasRole(row, 'Apelido'));
+    const isSurname = position > 1 || (position === 1 && (!knownGiven || (count === 3 && knownSurname)));
+    const row = lookup(rows, isSurname);
+    return {name, isSurname, points: basePoints(name, row?.points ?? '3'),
+      unknown: !rows.length, fine: row?.language === 'PT' && row.points.includes('+')};
+  });
+  const surnames = parts.filter(part => part.isSurname).slice(-2);
+  const sum = parts.reduce((total, part) => total + part.points * (surnames.includes(part) ? 3 : 1)
+    + (part.fine ? 10 : 0), delta);
+  const average = sum / count;
+  return {parts, surnames, count, sum, average, delta, title: titleByClass[average <= 2 ? 1 : average < 5 ? 2 : 3]};
 }
-function initExamples(){
- setNames('João Maria José Pedro Luís Ana Leonor Afonso Tomás Duarte Diogo Beatriz Matilde Madalena Henrique Vasco Artur Rodrigo Inês Sofia Margarida Manuel Gonçalo Guilherme Isabel Teresa Filipe Bernardo Maria Helena Eduardo Catarina Miguel Humberto Penélope Aurora','1','Editorial','Próprio')
- setNames('Almeida Azevedo Ayres Aires Albergaria Amaral Andrade Ataíde Athayde Avillez Bettencourt Balsemão Brum Cadaval Champalimaud Cunha Eça Gusmão Lacerda Lencastre Lemos Mascarenhas Melo Meneses Moniz Noronha Ornelas Queirós Saldanha Sarmento Seabra Sottomayor Távora Telles Valadares Vilhena','1','Editorial')
- setNames('Coelho Leão Lobo Cordeiro Carneiro Pato Falcão Gato Rocha Pedra Serra Monte Costa Vale Penha Lago Ponte Ribeiro Rio Prata Ferro Machado Bandeira Espada Chaves Prego Escudeiro Alcaide Branco Negro Verde Leal Velho Forte Delgado Raposo Rosa Figueira Pinheiro Pereira Carvalho Castanheira Matos Jardim Campos Barata Estrela Luz Porto Lisboa Braga Coimbra Anadia Bragança','2','Editorial')
- setNames('Ferreira Rodrigues Gomes Martins Fernandes Lopes Marques Alves Dias Nunes Sousa Correia Mendes Neves Soares Teixeira Gonçalves','3','Editorial')
- setNames('Miguel Francisco António','1','MEC','Próprio')
- setNames('Vicente Amílcar Aníbal','3','MEC','Próprio')
- setNames('Sales Atayde Câmara Mello Cabral Alpoim Breyner Menezes','1','MEC')
- setNames('Cardoso Oliveira Pinto','2','MEC')
- setNames('Esteves Santos Zorrinho Cavaco Silva','3','MEC')
- setNames('Sacas','3 +10','MEC')
+
+function muted(text) {
+  const span = document.createElement('span');
+  span.className = 'muted';
+  span.textContent = text;
+  return span;
 }
-let aliases
-function calculate(input){
- const words=(input.normalize().replace(/(^|[^\p{L}])d['’]/giu,'$1').match(/\p{L}+(?:['’]\p{L}+)*/gu)||[]).filter(w=>!['de','da','do','dos','das','e'].includes(key(w)))
- const n=words.length;if(!n)return null
- const delta=n<4?[0,1110,110,10][n]:Math.min(0,5-n)
- const parts=words.map((w,i)=>{
- let row=db.get(key(w))||aliases.get(fold(w))
- if(row?.[3]==='Provisória'&&aliases.get(fold(w))?.[3]!=='Provisória')row=aliases.get(fold(w))||row
- const [name,,c,origin]=row||[w,'',unknownClass,'Desconhecido'],m=i>0&&i>=n-2?3:1,bonus=c.includes('+')?10:0
- return {w,name,origin,formula:c[0]+(m===3?' × 3':'')+(bonus?' + 10':''),p:Number(c[0])*m+bonus}
- })
- const sum=parts.reduce((a,r)=>a+r.p,delta),avg=sum/n
- return {parts,sum,n,delta,avg,grade:avg<=2?1:avg<5?2:3}
+
+function renderFormula(target, value) {
+  target.replaceChildren();
+  const term = part => target.append(String(part.points), muted(' ' + part.name));
+  const terms = value.parts.filter(part => !value.surnames.includes(part));
+  terms.forEach((part, i) => {
+    if (i) target.append(' + ');
+    term(part);
+  });
+  if (value.surnames.length) {
+    if (terms.length) target.append(' + ');
+    target.append('(');
+    value.surnames.forEach((part, i) => {
+      if (i) target.append(' + ');
+      term(part);
+    });
+    target.append(') × 3');
+  }
+  for (const part of value.parts.filter(part => part.fine)) {
+    target.append(' + 10', muted(' (multa de ' + part.name + ')'));
+  }
+  if (value.delta) {
+    target.append(value.delta > 0 ? ' + ' : ' − ', String(Math.abs(value.delta)),
+      muted(value.delta > 0 ? ' (nome curto)' : ' (nome longo)'));
+  }
+  target.append(' = ', String(value.sum), muted(' pontos. '), String(value.sum),
+    muted(' pontos '), '/ ', String(value.count), muted(value.count === 1 ? ' nome ' : ' nomes '),
+    '= ', new Intl.NumberFormat('en', {maximumFractionDigits: 3, useGrouping: false}).format(value.average));
 }
-function calc(){
- if(aliases?.sorted!==sorted){aliases=new Map();aliases.sorted=sorted;for(const row of sorted)if(!aliases.has(fold(row[0]))||row[3]!=='Provisória')aliases.set(fold(row[0]),row)}
- const r=calculate($('full').value),s=$('steps');s.replaceChildren()
- $('score').textContent=r?r.grade+'.ª classe · '+['','Chique','Escapatório','Inadmissível'][r.grade]:''
- $('average').textContent=r?r.sum+' pontos ÷ '+r.n+' = '+r.avg.toLocaleString('pt-PT',{maximumFractionDigits:3}):$('full').value?'Escreve pelo menos um nome.':''
- if(!r)return
- for(const x of r.parts){const a=document.createElement('a');a.href='#catalog';a.textContent=x.w;a.onclick=()=>{$('catalog').open=true;$('query').value=x.name;$('filter').value='';page=0;render()};s.append(a,' · '+x.formula+' = '+x.p+' · '+x.origin+(key(x.w)!==key(x.name)?' ('+x.name+')':'')+'\n')}
- if(r.delta)s.append(r.delta>0?'Nome curto +'+r.delta:'Nome longo '+r.delta)
+
+function updateResult() {
+  result = calculate($('full').value);
+  $('result').hidden = !result;
+  $('shareMsg').textContent = '';
+  if (!result) return;
+  $('score').textContent = result.title;
+  renderFormula($('calculation'), result);
+  const unknown = [...new Set(result.parts.filter(part => part.unknown).map(part => part.name))];
+  $('unknown').hidden = !unknown.length;
+  $('unknown').textContent = unknown.length ? 'Desconhecido · ' + unknown.join(', ') : '';
 }
-$('full').oninput=calc
-for(const [j,list] of data.entries())for(const n of list){
- const k=key(n);db.set(k,[n,db.has(k)?'Ambos':types[j],provisionalClass,'Provisória'])}
-initExamples()
-try{for(const r of JSON.parse(localStorage.getItem(storage)||'[]'))if(valid(r[0])&&types.includes(r[1])&&classes.includes(r[2])){db.set(key(r[0]),r);edits.set(key(r[0]),r)}}catch{}
-refresh()
-</script></html>
+
+function renderDictionary() {
+  const query = folded($('query').value.trim());
+  const rows = document.createDocumentFragment();
+  const seen = new Set();
+  for (const {name, role, points} of dictionary) {
+    if (!folded(name).includes(query)) continue;
+    const score = basePoints(name, points) + (points.includes('+') ? ' +10' : '');
+    const id = [key(name), role, score].join(';');
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const row = document.createElement('tr');
+    for (const value of [name, role, score]) row.insertCell().textContent = value;
+    rows.append(row);
+  }
+  $('total').textContent = '(' + seen.size.toLocaleString('pt-PT') + ')';
+  $('rows').replaceChildren(rows);
+}
+
+async function shareResult() {
+  if (!result) return;
+  const name = $('full').value.trim().replace(/\s+/g, ' ');
+  const message = result.title + ' - ' + name + '\nhttps://nevogilde.com/files/nomes.html';
+  if (navigator.share) {
+    try {
+      await navigator.share({title: 'O teste dos nomes', text: message});
+      return;
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(message);
+    $('shareMsg').textContent = 'Copiado';
+  } catch {
+    window.prompt('Copia o resultado', message);
+  }
+}
+
+$('full').addEventListener('input', updateResult);
+$('shareBtn').addEventListener('click', shareResult);
+$('query').addEventListener('input', renderDictionary);
+$('catalog').addEventListener('toggle', () => { if ($('catalog').open && !$('rows').firstChild) renderDictionary(); });
+fetch('nomes.csv').then(response => {
+  if (!response.ok) throw Error('Lista indisponível');
+  return response.text();
+}).then(csv => {
+  indexDictionary(csv);
+  renderFormula($('amilcar'), calculate('Amílcar das Sacas'));
+  $('full').disabled = false;
+  $('loadStatus').hidden = true;
+}).catch(() => {
+  $('loadStatus').textContent = 'Não foi possível carregar a lista de nomes. Recarrega a página para tentar novamente.';
+});
+</script>
+</html>
