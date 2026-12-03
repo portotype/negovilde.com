@@ -10,25 +10,25 @@ nav,.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 nav{justify-content:space-between;border-bottom:3px double;padding-bottom:12px;font:600 12px system-ui;letter-spacing:.14em}
 a{color:inherit;text-underline-offset:3px}
 h1{font:normal clamp(42px,8vw,70px)/1.04 Georgia;letter-spacing:-.045em;margin:46px 0 12px}
-h2,summary{font:normal 27px Georgia}
+h2{font:normal 27px Georgia}
 h3{margin-bottom:4px}
 p{margin:10px 0 20px}
 small,label,button,input,textarea,select,table{font:14px system-ui}
 label{display:block;margin-bottom:8px}
 section{background:#fffefa;border:1px solid #ccc8b8;padding:clamp(16px,4vw,32px);margin:28px 0}
 input,textarea,select,button,.download{border:1px solid #aaa99d;padding:10px;background:white;color:inherit;border-radius:5px;font:16px system-ui;min-width:0}
-button,summary,select{cursor:pointer}
+button,select{cursor:pointer}
 button,.download{background:#224c40;color:white;border-color:#224c40}
 .download{text-decoration:none;display:inline-block}
 button:disabled{opacity:.5;cursor:default}
 #full{display:block;width:100%;font:21px/1.35 Georgia;padding:12px 14px;resize:vertical;overflow-wrap:anywhere;field-sizing:content;min-height:calc(2lh + 26px)}
-#result{container-type:inline-size}
-#score{font-size:clamp(14px,4.8cqi,36px);color:#882f38;line-height:1.2;white-space:nowrap;margin:20px 0 8px}
-#result[hidden],#unknown[hidden]{display:none}
-.formula{font:600 14px/1.7 system-ui;white-space:nowrap;overflow-x:auto;padding-block:4px;font-variant-numeric:tabular-nums}
-.formula .muted,#unknown{color:#696e6a;font-weight:400}
+#score{font-size:32px;color:#882f38;line-height:1.1;margin:20px 0 8px}
+#score span{display:inline-block;white-space:nowrap}
+#result[hidden]{display:none}
+.formula{font:600 14px/1.7 system-ui;white-space:normal;overflow-wrap:anywhere;padding-block:4px;font-variant-numeric:tabular-nums}
+.formula .muted{color:#696e6a;font-weight:400}
 #shareMsg{margin-left:8px}
-.rules,details{border-top:1px solid #aaa99d;padding:20px 0}
+.rules,#catalog{border-top:1px solid #aaa99d;padding:20px 0}
 .rules h2{margin-top:0}
 blockquote{margin:12px 0;padding-left:18px;border-left:2px solid #882f38}
 small{color:#53645c}.bar{margin:12px 0}
@@ -45,14 +45,12 @@ th{position:sticky;top:0;background:#e6e8de}
 <p>O teste dos apelidos de Miguel Esteves Cardoso. Quanto menos pontos, melhor.</p>
 <small>Estas regras satíricas destinam-se a portugueses.</small>
 <section aria-label="Calculadora">
-<label for="full">Nome completo</label>
-<textarea id="full" rows="2" maxlength="400" autocomplete="off" placeholder="Miguel Vicente Esteves Cardoso" disabled></textarea>
+<textarea id="full" rows="2" maxlength="400" autocomplete="off" placeholder="Nome completo" aria-label="Nome completo" disabled></textarea>
 <small id="loadStatus" role="status">A carregar os nomes…</small>
 <div id="result" hidden>
 <div aria-live="polite">
-<div id="score"></div>
-<div class="formula" id="calculation" tabindex="0" aria-label="Cálculo da pontuação"></div>
-<small id="unknown" hidden></small>
+<div id="score"><span id="scoreText"></span></div>
+<div class="formula" id="calculation"></div>
 </div>
 <div class="bar"><button id="shareBtn" type="button">Partilhar</button><small id="shareMsg" role="status"></small></div>
 </div>
@@ -73,10 +71,10 @@ th{position:sticky;top:0;background:#e6e8de}
 <li>«Um nome estrangeiro fica sempre bem.» Apelidos estrangeiros valem 1 ponto e nomes próprios estrangeiros valem 3. Nomes com Y ou tt valem 1 ponto de base. Apelidos portugueses muito comuns, como Silva e Pereira, valem 3.</li>
 </ol>
 <p>Em «Amílcar das Sacas», a crónica dá 122 pontos. Aplica-se apenas a multa de 100 por ter dois nomes.</p>
-<div id="amilcar" class="formula" tabindex="0" aria-label="Cálculo de Amílcar das Sacas"></div>
+<div id="amilcar" class="formula"></div>
 </div>
-<details id="catalog">
-<summary>Dicionário de nomes <small id="total"></small></summary>
+<div id="catalog">
+<h2>Dicionário de nomes <small id="total"></small></h2>
 <div class="bar">
 <input id="query" type="search" placeholder="Pesquisar nome…" aria-label="Pesquisar nome">
 <a class="download" href="nomes.csv" download>Descarregar lista (.csv)</a>
@@ -89,7 +87,7 @@ th{position:sticky;top:0;background:#e6e8de}
 <a href="https://github.com/marcboquet/spanish-names">INE (via Spanish Names)</a>,
 <a href="https://www.insee.fr/fr/statistiques/8894961">Insee (nomes próprios)</a> e <a href="https://www.insee.fr/fr/statistiques/3536630">Insee (apelidos)</a>.
 </small>
-</details>
+</div>
 </main>
 <script>
 const $ = id => document.getElementById(id);
@@ -156,7 +154,7 @@ function calculate(input) {
     const isSurname = position > 1 || (position === 1 && (!knownGiven || (count === 3 && knownSurname)));
     const row = lookup(rows, isSurname);
     return {name, isSurname, points: basePoints(name, row?.points ?? '3'),
-      unknown: !rows.length, fine: row?.language === 'PT' && row.points.includes('+')};
+      fine: row?.language === 'PT' && row.points.includes('+')};
   });
   const surnames = parts.filter(part => part.isSurname).slice(-2);
   const sum = parts.reduce((total, part) => total + part.points * (surnames.includes(part) ? 3 : 1)
@@ -201,16 +199,27 @@ function renderFormula(target, value) {
     '= ', new Intl.NumberFormat('en', {maximumFractionDigits: 3, useGrouping: false}).format(value.average));
 }
 
+function fitScore() {
+  if (!result) return;
+  const line = $('score');
+  const label = $('scoreText');
+  const available = line.getBoundingClientRect().width;
+  if (!available) return;
+  const currentSize = parseFloat(getComputedStyle(label).fontSize);
+  const labelWidth = label.getBoundingClientRect().width;
+  if (labelWidth && Math.abs(available - labelWidth) > 0.5) {
+    label.style.fontSize = Math.floor(currentSize * available / labelWidth * 100) / 100 + 'px';
+  }
+}
+
 function updateResult() {
   result = calculate($('full').value);
   $('result').hidden = !result;
   $('shareMsg').textContent = '';
   if (!result) return;
-  $('score').textContent = result.title;
+  $('scoreText').textContent = result.title;
+  fitScore();
   renderFormula($('calculation'), result);
-  const unknown = [...new Set(result.parts.filter(part => part.unknown).map(part => part.name))];
-  $('unknown').hidden = !unknown.length;
-  $('unknown').textContent = unknown.length ? 'Desconhecido · ' + unknown.join(', ') : '';
 }
 
 function renderDictionary() {
@@ -254,12 +263,14 @@ async function shareResult() {
 $('full').addEventListener('input', updateResult);
 $('shareBtn').addEventListener('click', shareResult);
 $('query').addEventListener('input', renderDictionary);
-$('catalog').addEventListener('toggle', () => { if ($('catalog').open && !$('rows').firstChild) renderDictionary(); });
+new ResizeObserver(fitScore).observe($('full'));
+document.fonts.ready.then(fitScore);
 fetch('nomes.csv').then(response => {
   if (!response.ok) throw Error('Lista indisponível');
   return response.text();
 }).then(csv => {
   indexDictionary(csv);
+  renderDictionary();
   renderFormula($('amilcar'), calculate('Amílcar das Sacas'));
   $('full').disabled = false;
   $('loadStatus').hidden = true;
