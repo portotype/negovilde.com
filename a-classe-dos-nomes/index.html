@@ -22,7 +22,7 @@ button,.download{background:#224c40;color:white;border-color:#224c40}
 button:disabled{opacity:.5;cursor:default}
 #full{display:block;width:100%;font:21px/1.35 Georgia;padding:12px 14px;resize:vertical;overflow-wrap:anywhere;field-sizing:content;min-height:calc(2lh + 26px)}
 #score{font-size:32px;color:#882f38;line-height:1.1;margin:20px 0 8px}
-#score span{display:inline-block;white-space:nowrap}
+#pageHeading span,#score span{display:inline-block;white-space:nowrap}
 #result[hidden]{display:none}
 .formula{font:600 14px/1.7 system-ui;white-space:normal;overflow-wrap:anywhere;padding-block:4px;font-variant-numeric:tabular-nums}
 .formula .muted{color:#696e6a;font-weight:400}
@@ -39,7 +39,7 @@ th{position:sticky;top:0;background:#e6e8de}
 @media(max-width:520px){.formula{font-size:12px}th,td{padding:6px}}
 </style>
 <main>
-<h1>O teu nome é chique?</h1>
+<h1 id="pageHeading"><span id="headingText">Nomes chiques e inadmissíveis</span></h1>
 <p>O teste dos apelidos de Miguel Esteves Cardoso. Quanto menos pontos, melhor.</p>
 <section aria-label="Calculadora">
 <textarea id="full" rows="2" maxlength="400" autocomplete="off" placeholder="Nome completo" aria-label="Nome completo" disabled></textarea>
@@ -196,10 +196,7 @@ function renderFormula(target, value) {
     '= ', new Intl.NumberFormat('en', {maximumFractionDigits: 3, useGrouping: false}).format(value.average));
 }
 
-function fitScore() {
-  if (!result) return;
-  const line = $('score');
-  const label = $('scoreText');
+function fitText(line, label) {
   const available = line.getBoundingClientRect().width;
   if (!available) return;
   const currentSize = parseFloat(getComputedStyle(label).fontSize);
@@ -215,7 +212,7 @@ function updateResult() {
   $('shareMsg').textContent = '';
   if (!result) return;
   $('scoreText').textContent = result.title;
-  fitScore();
+  fitText($('score'), $('scoreText'));
   renderFormula($('calculation'), result);
 }
 
@@ -260,8 +257,14 @@ async function shareResult() {
 $('full').addEventListener('input', updateResult);
 $('shareBtn').addEventListener('click', shareResult);
 $('query').addEventListener('input', renderDictionary);
-new ResizeObserver(fitScore).observe($('full'));
-document.fonts.ready.then(fitScore);
+function fitHeadings() {
+  fitText($('pageHeading'), $('headingText'));
+  if (result) fitText($('score'), $('scoreText'));
+}
+
+fitHeadings();
+new ResizeObserver(fitHeadings).observe($('full'));
+document.fonts.ready.then(fitHeadings);
 fetch('/files/nomes.csv').then(response => {
   if (!response.ok) throw Error('Lista indisponível');
   return response.text();
